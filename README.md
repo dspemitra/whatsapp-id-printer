@@ -1,32 +1,31 @@
-# ID A4 Print Studio
+# WhatsApp ID Printer — ID A4 Print Studio
 
-A browser-based Aadhaar-style ID card crop and A4 print layout tool.
+A mobile-friendly browser app for cropping ID cards and preparing exact-size A4 print PDFs.
 
-## Features
-- Upload JPG, PNG, WEBP and PDF files.
-- Password-protected PDFs prompt for their password in the browser.
-- Paste images from clipboard with Ctrl+V or the Paste button.
-- **AI Auto Detect ID** uses OpenCV computer vision in the browser to find the card's four corners and correct perspective.
-- Manual crop sliders are available when automatic detection cannot identify the card.
-- ID card output size: 85.6 × 54 mm.
-- Arrange multiple ID cards on A4 portrait or landscape pages.
-- Download a print-ready PDF.
-- Responsive interface for desktop and mobile.
+## Included features
+- Upload multiple JPG, PNG, WEBP images and PDF documents.
+- Password prompt for password-protected PDFs (supported PDF encryption only).
+- Paste an image using Ctrl+V or the Paste image button.
+- OpenCV.js automatic card-corner detection and perspective correction. OpenCV is loaded from the official OpenCV CDN when Auto Detect is used; no API key or paid AI service is required.
+- Manual crop controls if automatic detection cannot find all four card edges.
+- ID card print size: 85.6 × 54 mm. No passport-photo presets.
+- Multiple cards, copies, A4 portrait/landscape, margin and gap settings.
+- Export a print-ready PDF. Print at Actual size / 100% (disable Fit to page).
 
 ## Run locally
 1. Install Node.js 18 or newer.
-2. Run `npm install`.
-3. Run `npm run dev` and open the shown local URL.
+2. Open this project folder in a terminal.
+3. Run `npm install`.
+4. Run `npm run dev`.
 
 ## Deploy to GitHub + Vercel
-1. Create a GitHub repository and upload the contents of this folder.
-2. In Vercel choose **Add New → Project**, import the GitHub repository.
-3. Framework preset: **Vite**. Build command: `npm run build`. Output directory: `dist`.
-4. Deploy. No environment variables or backend/database are required.
+1. Extract this ZIP. Upload the **contents inside the folder** to the root of your GitHub repository. The repository root must contain `index.html`, `package.json`, `vercel.json`, and the `src` folder. Do not upload only the ZIP file.
+2. In Vercel, import the same GitHub repository.
+3. Framework preset: Vite. Build command: `npm run build`. Output directory: `dist`. Root directory: `./`.
+4. Deploy. No environment variables or backend are needed.
 
 ## Privacy and limitations
-- Selected files are processed in the browser; this app does not upload documents to your server.
-- OpenCV.js is loaded from the OpenCV CDN when Auto Detect is first used, so internet access is needed for that feature.
-- Auto detection is computer vision, not a cloud AI service. It works best when all four card edges are visible, the card is reasonably flat, and the background contrasts with the card. Review the crop before printing.
-- For password-protected PDFs, enter the password in the browser prompt. Unsupported encryption or damaged PDFs may fail to open.
-- Print the exported PDF at **Actual size / 100%** and turn off “Fit to page”.
+- Your selected images and PDFs are processed locally in the browser; this app does not send them to a server.
+- OpenCV.js downloads from `https://docs.opencv.org/4.x/opencv.js` only when you click Auto Detect, so internet access is needed for automatic detection.
+- This is free computer-vision edge detection, not a generative/cloud AI model. Results depend on image clarity, contrast, lighting and visible card edges. Always inspect the preview and use manual crop if needed.
+- PDF files with unsupported encryption or damaged data may not open.
